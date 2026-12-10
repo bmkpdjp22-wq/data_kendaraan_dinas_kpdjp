@@ -31,14 +31,14 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     /* Header */
     header {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
       color: #fff;
-      padding: 16px 20px;
+      padding: 14px 18px;
       border-bottom: 4px solid var(--gold);
       position: sticky;
       top: 0;
@@ -46,25 +46,25 @@
       box-shadow: 0 4px 12px rgba(11, 37, 69, 0.15);
     }
     .header-inner {
-      max-width: 1460px;
+      max-width: 1520px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.2px; }
-    .brand p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+    .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: 0.2px; }
+    .brand p { font-size: 11.5px; color: #cbd5e1; margin-top: 2px; }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .header-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .admin-badge {
       background: rgba(251, 191, 36, 0.18);
       border: 1px solid var(--gold-bright);
       color: #fef08a;
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
     }
 
@@ -72,9 +72,9 @@
       cursor: pointer;
       border: none;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 7px 13px;
       transition: all 0.15s ease;
     }
     button:active { transform: scale(0.98); }
@@ -88,48 +88,65 @@
       border: 1px solid rgba(255, 255, 255, 0.28);
     }
     .btn-outline:hover { background: rgba(255, 255, 255, 0.22); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; }
     .btn-light { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
     .btn-light:hover { background: #e2e8f0; }
 
-    .container { max-width: 1460px; margin: 18px auto; padding: 0 16px 44px; }
+    .container { max-width: 1520px; margin: 14px auto; padding: 0 14px 40px; }
 
-    /* KPI Cards */
+    /* Gambar 3: KPI Cards Diperkecil (Compact) */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
     }
     .kpi-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-left: 4px solid var(--navy);
-      border-radius: 12px;
-      padding: 14px 16px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      border-radius: 10px;
+      padding: 9px 12px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .kpi-card.mobil { border-left-color: #2563eb; }
     .kpi-card.motor { border-left-color: #7c3aed; }
     .kpi-card.alert { border-left-color: #dc2626; }
-    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
-    .kpi-val { font-size: 28px; font-weight: 800; margin-top: 4px; color: var(--navy); }
+    .kpi-label {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      white-space: nowrap;
+    }
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: var(--navy);
+      line-height: 1.15;
+    }
     .kpi-card.alert .kpi-val { color: #b91c1c; }
 
     /* Navigation Tabs */
     .tabs {
       display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 7px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
     .tab-btn {
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 9px 16px;
-      border-radius: 9px;
+      padding: 8px 14px;
+      border-radius: 8px;
       font-weight: 700;
+      font-size: 12.5px;
     }
     .tab-btn.active {
       background: var(--navy);
@@ -142,22 +159,22 @@
     .toolbar {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       justify-content: space-between;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1; }
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; flex: 1; }
     input, select, textarea {
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 8px 11px;
-      font-size: 13px;
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 12.5px;
       background: #fff;
       color: var(--text);
     }
@@ -167,72 +184,107 @@
       box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
     }
     input[type="text"], input[type="email"], input[type="password"], input[type="date"], input[type="number"] {
-      min-width: 145px;
+      min-width: 135px;
     }
 
     /* Table Wrapper */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
     }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th {
       background: #f8fafc;
       color: var(--navy);
       font-weight: 800;
       text-align: left;
-      padding: 12px 12px;
+      padding: 10px 10px;
       border-bottom: 2px solid var(--border);
       white-space: nowrap;
-      font-size: 12px;
+      font-size: 11.5px;
       letter-spacing: 0.2px;
     }
     td {
-      padding: 11px 12px;
+      padding: 9px 10px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
     tr:hover td { background: #f8fafc; }
 
-    /* Kolom Plat Nomor Diperbesar & Anti-Wrap */
+    /* Gambar 2: Kolom Plat Nomor Diperbesar & Anti-Wrap, Direktorat Diperkecil, Oli Diperbesar */
     .col-plat {
       min-width: 195px;
-      width: 210px;
+      width: 205px;
       white-space: nowrap;
     }
     .plat-row {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       white-space: nowrap;
     }
     .plat-badge {
       display: inline-block;
       font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
       font-weight: 800;
-      font-size: 13.5px;
-      letter-spacing: 0.5px;
+      font-size: 12.5px;
+      letter-spacing: 0.4px;
       color: #0f172a;
       background: #f8fafc;
       border: 1.5px solid #cbd5e1;
       border-radius: 6px;
-      padding: 2px 8px;
+      padding: 2px 7px;
       white-space: nowrap;
-      box-shadow: inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+    }
+    .col-dir-daily {
+      width: 148px;
+      max-width: 165px;
+      font-size: 11.5px;
+      line-height: 1.3;
+    }
+    .col-oli-daily {
+      min-width: 270px;
+      width: 31%;
+    }
+
+    /* Gambar 1: Kolom Bulan & Direktorat di Matriks Tahunan Diperkecil agar 1 Tahun Terlihat Semua */
+    .annual-table {
+      table-layout: fixed;
+      width: 100%;
+      min-width: 1120px;
     }
     .col-plat-annual {
-      min-width: 145px;
-      width: 145px;
+      width: 118px;
       white-space: nowrap;
       position: sticky;
       left: 0;
       background: #ffffff;
       z-index: 5;
       border-right: 1px solid var(--border);
+      padding: 6px 6px !important;
+    }
+    .col-plat-annual .plat-badge {
+      font-size: 10.5px;
+      padding: 2px 5px;
+      letter-spacing: 0.1px;
+    }
+    .col-jenis-annual {
+      width: 56px;
+      white-space: nowrap;
+      font-size: 11px;
+      padding: 6px 4px !important;
+      text-align: center;
+    }
+    .col-dir-annual {
+      width: 135px;
+      font-size: 10.5px;
+      line-height: 1.25;
+      padding: 6px 6px !important;
+      word-break: break-word;
     }
     th.col-plat-annual {
       background: #f8fafc;
@@ -245,9 +297,9 @@
     /* Badges & Status Alerts */
     .badge {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 2.5px 8px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       white-space: nowrap;
     }
@@ -281,28 +333,35 @@
       50% { opacity: 0.72; }
     }
 
-    .sub-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .sub-date { font-size: 11px; color: var(--muted); margin-top: 3px; }
     .req-box {
       margin-top: 5px;
       background: #fff1f2;
       border-left: 3px solid #e11d48;
-      padding: 5px 7px;
+      padding: 5px 8px;
       font-size: 11px;
       color: #881337;
       border-radius: 4px;
+      line-height: 1.35;
     }
 
-    /* Annual Matrix Cells - Desain Kotak Bulanan Lebih Modern & Menarik */
+    /* Gambar 1: Kotak Bulanan Diperkecil + Tulisan Diperkecil + Menarik */
     .annual-table th.m-head {
       text-align: center;
-      min-width: 92px;
+      padding: 7px 2px !important;
+      font-size: 10.5px;
       background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
       border-left: 1px solid #e2e8f0;
     }
+    .annual-table th.tot-head {
+      text-align: center;
+      width: 40px;
+      padding: 7px 2px !important;
+      font-size: 10px;
+    }
     .m-cell {
       text-align: center;
-      padding: 6px 5px !important;
-      min-width: 92px;
+      padding: 4px 2px !important;
       white-space: nowrap;
       border-left: 1px solid #f1f5f9;
       vertical-align: middle;
@@ -311,98 +370,99 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
       width: 100%;
-      min-height: 30px;
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 11px;
+      min-height: 24px;
+      padding: 2px 3px;
+      border-radius: 6px;
+      font-size: 8.5px;
       font-weight: 800;
-      letter-spacing: 0.2px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      letter-spacing: -0.2px;
+      line-height: 1.1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
     .m-box:hover {
       transform: translateY(-1px);
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.10);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
     }
     .m-box.is-done {
       background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
       color: #14532d;
       border: 1px solid #86efac;
-      box-shadow: 0 1px 2px rgba(22, 101, 52, 0.08);
     }
     .m-box.is-plan {
       background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
       color: #0c4a6e;
       border: 1px solid #7dd3fc;
-      box-shadow: 0 1px 2px rgba(7, 89, 133, 0.08);
     }
     .m-box.is-due {
       background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
       color: #78350f;
       border: 1px solid #fcd34d;
-      box-shadow: 0 1px 3px rgba(146, 64, 14, 0.12);
     }
     .m-box.is-over {
       background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
       color: #7f1d1d;
       border: 1px solid #fca5a5;
-      box-shadow: 0 1px 3px rgba(153, 27, 27, 0.14);
     }
     .m-box.is-urg {
       background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
       color: #881337;
       border: 1px solid #fda4af;
-      box-shadow: 0 1px 3px rgba(159, 18, 57, 0.14);
     }
     .m-box.is-none {
       background: #f8fafc;
       color: #cbd5e1;
       border: 1px dashed #e2e8f0;
       font-weight: 600;
+      font-size: 9px;
     }
     .m-box.is-none:hover {
       transform: none;
       box-shadow: none;
     }
 
+    .tot-cell {
+      text-align: center;
+      padding: 4px 2px !important;
+    }
     .tot-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 28px;
-      height: 24px;
-      padding: 0 7px;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 5px;
       border-radius: 6px;
       background: #eff6ff;
       color: #1e3a8a;
       border: 1px solid #bfdbfe;
-      font-size: 12px;
+      font-size: 10.5px;
       font-weight: 800;
     }
 
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 14px;
-      padding: 12px 16px;
+      gap: 8px 10px;
+      padding: 10px 14px;
       background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
       border-bottom: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 11px;
       align-items: center;
     }
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-weight: 700;
       background: #ffffff;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
-    .swatch { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+    .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
 
     /* Admin-only elements */
     .admin-only { display: none; }
@@ -491,7 +551,7 @@
   </header>
 
   <div class="container">
-    <!-- KPI Summary -->
+    <!-- KPI Summary (Gambar 3: Compact) -->
     <div class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-label">Total Armada</div>
@@ -518,11 +578,11 @@
       <button id="tabBtnLogs" class="tab-btn" onclick="switchTab('logs')">3. Riwayat Perawatan</button>
     </div>
 
-    <!-- TAB 1: MONITORING HARIAN -->
+    <!-- TAB 1: MONITORING HARIAN (Gambar 2: Kolom Sopir/PIC dihapus, Direktorat diperkecil, Oli diperbesar) -->
     <section id="tabDaily">
       <div class="toolbar">
         <div class="filters">
-          <input type="text" id="searchInput" placeholder="Cari No. Polisi / Sopir / Tipe..." oninput="renderDailyTable()" />
+          <input type="text" id="searchInput" placeholder="Cari No. Polisi / Tipe / Direktorat..." oninput="renderDailyTable()" />
           <select id="filterJenis" onchange="renderDailyTable()">
             <option value="ALL">Semua Jenis (Mobil &amp; Motor)</option>
             <option value="Mobil">Mobil</option>
@@ -549,27 +609,26 @@
             <thead>
               <tr>
                 <th class="col-plat">Unit &amp; Plat Nomor</th>
-                <th>Direktorat / Bagian</th>
-                <th>Sopir / PIC</th>
+                <th class="col-dir-daily">Direktorat / Bagian</th>
                 <th>Servis (3 Bln)</th>
-                <th>Ganti Oli (3 Bln / Req)</th>
+                <th class="col-oli-daily">Ganti Oli (3 Bln / Req)</th>
                 <th>Ganti Ban</th>
                 <th class="admin-only-cell">Aksi Admin</th>
               </tr>
             </thead>
             <tbody id="dailyTableBody">
-              <tr><td colspan="7" style="text-align:center; padding:24px;">Memuat data...</td></tr>
+              <tr><td colspan="6" style="text-align:center; padding:24px;">Memuat data...</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: MONITOR TAHUNAN -->
+    <!-- TAB 2: MONITOR TAHUNAN (Gambar 1: Kolom bulan & tulisan diperkecil agar 1 tahun terlihat semua) -->
     <section id="tabAnnual" style="display:none;">
       <div class="toolbar">
         <div class="filters">
-          <label style="font-size:13px; font-weight:700;">Tahun:</label>
+          <label style="font-size:12.5px; font-weight:700;">Tahun:</label>
           <select id="yearSelect" onchange="loadData()">
             <option value="2026" selected>2026</option>
             <option value="2027">2027</option>
@@ -596,8 +655,8 @@
             <thead>
               <tr>
                 <th class="col-plat-annual">No. Polisi</th>
-                <th>Jenis</th>
-                <th>Direktorat / Bagian</th>
+                <th class="col-jenis-annual">Jenis</th>
+                <th class="col-dir-annual">Direktorat</th>
                 <th class="m-head">Jan</th>
                 <th class="m-head">Feb</th>
                 <th class="m-head">Mar</th>
@@ -610,9 +669,9 @@
                 <th class="m-head">Okt</th>
                 <th class="m-head">Nov</th>
                 <th class="m-head">Des</th>
-                <th style="text-align:center;">Tot S</th>
-                <th style="text-align:center;">Tot O</th>
-                <th style="text-align:center;">Tot B</th>
+                <th class="tot-head">S</th>
+                <th class="tot-head">O</th>
+                <th class="tot-head">B</th>
               </tr>
             </thead>
             <tbody id="annualTableBody">
@@ -979,7 +1038,7 @@
 
       const tbody = document.getElementById("dailyTableBody");
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--muted);">Belum ada data kendaraan. Klik <strong>Login Admin</strong> lalu <strong>+ Tambah Unit</strong> untuk mengisi data.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--muted);">Belum ada data kendaraan. Klik <strong>Login Admin</strong> lalu <strong>+ Tambah Unit</strong> untuk mengisi data.</td></tr>';
         return;
       }
 
@@ -1001,13 +1060,12 @@
               </div>
               <div class="sub-date">${escapeHtml(u.id_unit)} • ${escapeHtml(u.merk_tipe || "-")}</div>
             </td>
-            <td><strong>${escapeHtml(u.pengguna_unit || "-")}</strong></td>
-            <td>${escapeHtml(u.nama_sopir_pic || "-")}</td>
+            <td class="col-dir-daily"><strong>${escapeHtml(u.pengguna_unit || "-")}</strong></td>
             <td>
               <span class="badge ${statusBadgeClass(u.status_servis.level)}">${escapeHtml(u.status_servis.text)}</span>
               <div class="sub-date">Jadwal: ${escapeHtml(u.next_servis || "-")}</div>
             </td>
-            <td>
+            <td class="col-oli-daily">
               <span class="badge ${statusBadgeClass(u.status_oli.level)}">${escapeHtml(u.status_oli.text)}</span>
               <div class="sub-date">Jadwal: ${escapeHtml(u.next_oli || "-")}</div>
               ${reqHtml}
@@ -1049,18 +1107,18 @@
       tbody.innerHTML = rows.map(r => {
         const monthCells = (r.months || []).map(m => {
           const text = (m.label && m.label !== "-") ? escapeHtml(m.label) : "—";
-          return `<td class="m-cell"><span class="${annualBoxClass(m.status)}">${text}</span></td>`;
+          return `<td class="m-cell"><span class="${annualBoxClass(m.status)}" title="${text}">${text}</span></td>`;
         }).join("");
 
         return `
           <tr>
             <td class="col-plat-annual"><span class="plat-badge">${escapeHtml(r.no_polisi)}</span></td>
-            <td style="white-space:nowrap;">${escapeHtml(r.jenis)}</td>
-            <td style="min-width:190px;">${escapeHtml(r.pengguna_unit || "-")}</td>
+            <td class="col-jenis-annual">${escapeHtml(r.jenis)}</td>
+            <td class="col-dir-annual">${escapeHtml(r.pengguna_unit || "-")}</td>
             ${monthCells}
-            <td style="text-align:center;"><span class="tot-pill">${r.total_servis}</span></td>
-            <td style="text-align:center;"><span class="tot-pill">${r.total_oli}</span></td>
-            <td style="text-align:center;"><span class="tot-pill">${r.total_ban}</span></td>
+            <td class="tot-cell"><span class="tot-pill">${r.total_servis}</span></td>
+            <td class="tot-cell"><span class="tot-pill">${r.total_oli}</span></td>
+            <td class="tot-cell"><span class="tot-pill">${r.total_ban}</span></td>
           </tr>
         `;
       }).join("");
