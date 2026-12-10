@@ -92,7 +92,10 @@
     .btn-light { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
     .btn-light:hover { background: #e2e8f0; }
 
-    .container { max-width: 1520px; margin: 14px auto; padding: 0 14px 40px; }
+    .container { max-width: 1520px; margin: 12px auto 0; padding: 0 14px 16px; }
+    @media (max-width: 768px) {
+      .table-wrap { max-height: calc(100vh - 380px); }
+    }
 
     /* Gambar 3: KPI Cards Diperkecil (Compact) */
     .kpi-grid {
@@ -195,9 +198,18 @@
       overflow: hidden;
       box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
     }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .table-wrap {
+      overflow: auto;
+      max-height: calc(100vh - 305px);
+      min-height: 260px;
+      position: relative;
+      border-radius: 0 0 12px 12px;
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
     th {
+      position: sticky;
+      top: 0;
+      z-index: 10;
       background: #f8fafc;
       color: var(--navy);
       font-weight: 800;
@@ -207,6 +219,7 @@
       white-space: nowrap;
       font-size: 11.5px;
       letter-spacing: 0.2px;
+      box-shadow: 0 1px 0 var(--border);
     }
     td {
       padding: 9px 10px;
@@ -282,7 +295,7 @@
       position: sticky;
       left: 0;
       background: #ffffff;
-      z-index: 5;
+      z-index: 4;
       border-right: 1px solid var(--border);
       padding: 6px 6px !important;
     }
@@ -307,7 +320,7 @@
     }
     th.col-plat-annual {
       background: #f8fafc;
-      z-index: 6;
+      z-index: 12;
     }
     tr:hover td.col-plat-annual {
       background: #f8fafc;
@@ -366,6 +379,9 @@
 
     /* Gambar 1: Kotak Bulanan Diperkecil + Tulisan Diperkecil + Menarik */
     .annual-table th.m-head {
+      position: sticky;
+      top: 0;
+      z-index: 10;
       text-align: center;
       padding: 7px 2px !important;
       font-size: 10.5px;
@@ -373,10 +389,14 @@
       border-left: 1px solid #e2e8f0;
     }
     .annual-table th.tot-head {
+      position: sticky;
+      top: 0;
+      z-index: 10;
       text-align: center;
       width: 40px;
       padding: 7px 2px !important;
       font-size: 10px;
+      background: #f8fafc;
     }
     .m-cell {
       text-align: center;
