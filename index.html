@@ -46,7 +46,7 @@
       box-shadow: 0 4px 12px rgba(11, 37, 69, 0.15);
     }
     .header-inner {
-      max-width: 1400px;
+      max-width: 1460px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -92,7 +92,7 @@
     .btn-light { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
     .btn-light:hover { background: #e2e8f0; }
 
-    .container { max-width: 1400px; margin: 18px auto; padding: 0 16px 44px; }
+    .container { max-width: 1460px; margin: 18px auto; padding: 0 16px 44px; }
 
     /* KPI Cards */
     .kpi-grid {
@@ -174,9 +174,9 @@
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -185,16 +185,62 @@
       color: var(--navy);
       font-weight: 800;
       text-align: left;
-      padding: 11px 10px;
+      padding: 12px 12px;
       border-bottom: 2px solid var(--border);
       white-space: nowrap;
+      font-size: 12px;
+      letter-spacing: 0.2px;
     }
     td {
-      padding: 10px;
+      padding: 11px 12px;
       border-bottom: 1px solid var(--border);
-      vertical-align: top;
+      vertical-align: middle;
     }
     tr:hover td { background: #f8fafc; }
+
+    /* Kolom Plat Nomor Diperbesar & Anti-Wrap */
+    .col-plat {
+      min-width: 195px;
+      width: 210px;
+      white-space: nowrap;
+    }
+    .plat-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .plat-badge {
+      display: inline-block;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.5px;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 2px 8px;
+      white-space: nowrap;
+      box-shadow: inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+    }
+    .col-plat-annual {
+      min-width: 145px;
+      width: 145px;
+      white-space: nowrap;
+      position: sticky;
+      left: 0;
+      background: #ffffff;
+      z-index: 5;
+      border-right: 1px solid var(--border);
+    }
+    th.col-plat-annual {
+      background: #f8fafc;
+      z-index: 6;
+    }
+    tr:hover td.col-plat-annual {
+      background: #f8fafc;
+    }
 
     /* Badges & Status Alerts */
     .badge {
@@ -246,33 +292,117 @@
       border-radius: 4px;
     }
 
-    /* Annual Matrix Cells */
+    /* Annual Matrix Cells - Desain Kotak Bulanan Lebih Modern & Menarik */
+    .annual-table th.m-head {
+      text-align: center;
+      min-width: 92px;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border-left: 1px solid #e2e8f0;
+    }
     .m-cell {
       text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 7px 6px !important;
-      min-width: 82px;
+      padding: 6px 5px !important;
+      min-width: 92px;
       white-space: nowrap;
+      border-left: 1px solid #f1f5f9;
+      vertical-align: middle;
     }
-    .m-done { background: var(--safe-bg); color: var(--safe-tx); }
-    .m-plan { background: var(--plan-bg); color: var(--plan-tx); }
-    .m-due  { background: var(--warn-bg); color: var(--warn-tx); }
-    .m-over { background: var(--danger-bg); color: var(--danger-tx); }
-    .m-urg  { background: #ffe4e6; color: #9f1239; }
-    .m-none { color: #94a3b8; }
+    .m-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      min-height: 30px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .m-box:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.10);
+    }
+    .m-box.is-done {
+      background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+      color: #14532d;
+      border: 1px solid #86efac;
+      box-shadow: 0 1px 2px rgba(22, 101, 52, 0.08);
+    }
+    .m-box.is-plan {
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+      color: #0c4a6e;
+      border: 1px solid #7dd3fc;
+      box-shadow: 0 1px 2px rgba(7, 89, 133, 0.08);
+    }
+    .m-box.is-due {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      color: #78350f;
+      border: 1px solid #fcd34d;
+      box-shadow: 0 1px 3px rgba(146, 64, 14, 0.12);
+    }
+    .m-box.is-over {
+      background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+      color: #7f1d1d;
+      border: 1px solid #fca5a5;
+      box-shadow: 0 1px 3px rgba(153, 27, 27, 0.14);
+    }
+    .m-box.is-urg {
+      background: linear-gradient(135deg, #ffe4e6 0%, #fecdd3 100%);
+      color: #881337;
+      border: 1px solid #fda4af;
+      box-shadow: 0 1px 3px rgba(159, 18, 57, 0.14);
+    }
+    .m-box.is-none {
+      background: #f8fafc;
+      color: #cbd5e1;
+      border: 1px dashed #e2e8f0;
+      font-weight: 600;
+    }
+    .m-box.is-none:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .tot-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      font-size: 12px;
+      font-weight: 800;
+    }
 
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      padding: 10px 14px;
-      background: #f8fafc;
+      gap: 10px 14px;
+      padding: 12px 16px;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
       border-bottom: 1px solid var(--border);
       font-size: 12px;
+      align-items: center;
     }
-    .legend span { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-    .swatch { width: 13px; height: 13px; border-radius: 4px; display: inline-block; }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      background: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .swatch { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
 
     /* Admin-only elements */
     .admin-only { display: none; }
@@ -418,7 +548,7 @@
           <table>
             <thead>
               <tr>
-                <th>Unit &amp; Plat</th>
+                <th class="col-plat">Unit &amp; Plat Nomor</th>
                 <th>Direktorat / Bagian</th>
                 <th>Sopir / PIC</th>
                 <th>Servis (3 Bln)</th>
@@ -455,34 +585,34 @@
 
       <div class="panel">
         <div class="legend">
-          <span><i class="swatch" style="background:var(--safe-bg); border:1px solid #86efac;"></i> Terlaksana (✓ S / O / B)</span>
-          <span><i class="swatch" style="background:var(--plan-bg); border:1px solid #7dd3fc;"></i> Rencana Jadwal</span>
-          <span><i class="swatch" style="background:var(--warn-bg); border:1px solid #fcd34d;"></i> Jatuh Tempo Bulan Ini</span>
-          <span><i class="swatch" style="background:var(--danger-bg); border:1px solid #fca5a5;"></i> Terlambat / Request Pegawai</span>
-          <span>Kode: <strong>S</strong>=Servis, <strong>O</strong>=Oli, <strong>B</strong>=Ban</span>
+          <span class="legend-item"><i class="swatch" style="background:#86efac;"></i> Terlaksana (✓ S / O / B)</span>
+          <span class="legend-item"><i class="swatch" style="background:#7dd3fc;"></i> Rencana Jadwal</span>
+          <span class="legend-item"><i class="swatch" style="background:#fcd34d;"></i> Jatuh Tempo Bulan Ini</span>
+          <span class="legend-item"><i class="swatch" style="background:#fca5a5;"></i> Terlambat / Request</span>
+          <span class="legend-item">Kode: <strong>S</strong>=Servis, <strong>O</strong>=Oli, <strong>B</strong>=Ban</span>
         </div>
         <div class="table-wrap">
-          <table>
+          <table class="annual-table">
             <thead>
               <tr>
-                <th>No. Polisi</th>
+                <th class="col-plat-annual">No. Polisi</th>
                 <th>Jenis</th>
                 <th>Direktorat / Bagian</th>
-                <th>Jan</th>
-                <th>Feb</th>
-                <th>Mar</th>
-                <th>Apr</th>
-                <th>Mei</th>
-                <th>Jun</th>
-                <th>Jul</th>
-                <th>Agu</th>
-                <th>Sep</th>
-                <th>Okt</th>
-                <th>Nov</th>
-                <th>Des</th>
-                <th>Tot S</th>
-                <th>Tot O</th>
-                <th>Tot B</th>
+                <th class="m-head">Jan</th>
+                <th class="m-head">Feb</th>
+                <th class="m-head">Mar</th>
+                <th class="m-head">Apr</th>
+                <th class="m-head">Mei</th>
+                <th class="m-head">Jun</th>
+                <th class="m-head">Jul</th>
+                <th class="m-head">Agu</th>
+                <th class="m-head">Sep</th>
+                <th class="m-head">Okt</th>
+                <th class="m-head">Nov</th>
+                <th class="m-head">Des</th>
+                <th style="text-align:center;">Tot S</th>
+                <th style="text-align:center;">Tot O</th>
+                <th style="text-align:center;">Tot B</th>
               </tr>
             </thead>
             <tbody id="annualTableBody">
@@ -506,7 +636,7 @@
             <thead>
               <tr>
                 <th>Tanggal</th>
-                <th>No. Polisi</th>
+                <th style="min-width:135px; white-space:nowrap;">No. Polisi</th>
                 <th>Direktorat</th>
                 <th>Tindakan</th>
                 <th>Sumber</th>
@@ -864,8 +994,11 @@
 
         return `
           <tr>
-            <td>
-              <div style="font-weight:800; font-size:14px;">${escapeHtml(u.no_polisi)} ${jBadge}</div>
+            <td class="col-plat">
+              <div class="plat-row">
+                <span class="plat-badge">${escapeHtml(u.no_polisi)}</span>
+                ${jBadge}
+              </div>
               <div class="sub-date">${escapeHtml(u.id_unit)} • ${escapeHtml(u.merk_tipe || "-")}</div>
             </td>
             <td><strong>${escapeHtml(u.pengguna_unit || "-")}</strong></td>
@@ -884,7 +1017,7 @@
               <div class="sub-date">Jadwal: ${escapeHtml(u.next_ban || "-")}</div>
             </td>
             <td class="admin-only-cell">
-              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <div style="display:flex; gap:5px; flex-wrap:nowrap;">
                 <button class="btn-primary btn-sm" onclick="openMaintModal(${u.rowIndex})">Catat</button>
                 <button class="btn-light btn-sm" onclick="openUnitModal(${u.rowIndex})">Edit</button>
               </div>
@@ -894,13 +1027,13 @@
       }).join("");
     }
 
-    function annualCellClass(status) {
-      if (status === "DONE") return "m-cell m-done";
-      if (status === "PLANNED") return "m-cell m-plan";
-      if (status === "DUE_NOW") return "m-cell m-due";
-      if (status === "OVERDUE") return "m-cell m-over";
-      if (status === "URGENT") return "m-cell m-urg";
-      return "m-cell m-none";
+    function annualBoxClass(status) {
+      if (status === "DONE") return "m-box is-done";
+      if (status === "PLANNED") return "m-box is-plan";
+      if (status === "DUE_NOW") return "m-box is-due";
+      if (status === "OVERDUE") return "m-box is-over";
+      if (status === "URGENT") return "m-box is-urg";
+      return "m-box is-none";
     }
 
     function renderAnnualTable() {
@@ -914,19 +1047,20 @@
       }
 
       tbody.innerHTML = rows.map(r => {
-        const monthCells = (r.months || []).map(m =>
-          `<td class="${annualCellClass(m.status)}">${escapeHtml(m.label)}</td>`
-        ).join("");
+        const monthCells = (r.months || []).map(m => {
+          const text = (m.label && m.label !== "-") ? escapeHtml(m.label) : "—";
+          return `<td class="m-cell"><span class="${annualBoxClass(m.status)}">${text}</span></td>`;
+        }).join("");
 
         return `
           <tr>
-            <td><strong>${escapeHtml(r.no_polisi)}</strong></td>
-            <td>${escapeHtml(r.jenis)}</td>
-            <td>${escapeHtml(r.pengguna_unit || "-")}</td>
+            <td class="col-plat-annual"><span class="plat-badge">${escapeHtml(r.no_polisi)}</span></td>
+            <td style="white-space:nowrap;">${escapeHtml(r.jenis)}</td>
+            <td style="min-width:190px;">${escapeHtml(r.pengguna_unit || "-")}</td>
             ${monthCells}
-            <td style="text-align:center; font-weight:800;">${r.total_servis}</td>
-            <td style="text-align:center; font-weight:800;">${r.total_oli}</td>
-            <td style="text-align:center; font-weight:800;">${r.total_ban}</td>
+            <td style="text-align:center;"><span class="tot-pill">${r.total_servis}</span></td>
+            <td style="text-align:center;"><span class="tot-pill">${r.total_oli}</span></td>
+            <td style="text-align:center;"><span class="tot-pill">${r.total_ban}</span></td>
           </tr>
         `;
       }).join("");
@@ -948,14 +1082,14 @@
 
       tbody.innerHTML = rows.map(l => `
         <tr>
-          <td>${escapeHtml(l.timestamp)}</td>
-          <td><strong>${escapeHtml(l.no_polisi)}</strong></td>
+          <td style="white-space:nowrap;">${escapeHtml(l.timestamp)}</td>
+          <td style="white-space:nowrap;"><span class="plat-badge">${escapeHtml(l.no_polisi)}</span></td>
           <td>${escapeHtml(l.direktorat_pengguna || "-")}</td>
           <td><strong>${escapeHtml(l.jenis_tindakan)}</strong></td>
           <td>${escapeHtml(l.sumber_pengajuan || "-")}</td>
           <td>${escapeHtml(l.km_saat_ini || "-")}</td>
           <td>${escapeHtml(l.bengkel_vendor || "-")}</td>
-          <td>Rp ${(Number(l.biaya) || 0).toLocaleString("id-ID")}</td>
+          <td style="white-space:nowrap;">Rp ${(Number(l.biaya) || 0).toLocaleString("id-ID")}</td>
           <td>${escapeHtml(l.keterangan || "-")}</td>
         </tr>
       `).join("");
