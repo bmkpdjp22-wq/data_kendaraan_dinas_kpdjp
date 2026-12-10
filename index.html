@@ -215,6 +215,25 @@
     }
     tr:hover td { background: #f8fafc; }
 
+    .col-no {
+      width: 44px;
+      min-width: 44px;
+      text-align: center !important;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+      padding-left: 6px !important;
+      padding-right: 6px !important;
+    }
+    .col-no-annual {
+      width: 36px;
+      text-align: center !important;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+      padding: 6px 2px !important;
+      font-size: 10.5px;
+    }
     /* Gambar 2: Kolom Plat Nomor Diperbesar & Anti-Wrap, Direktorat Diperkecil, Oli Diperbesar */
     .col-plat {
       min-width: 195px;
@@ -255,7 +274,7 @@
     .annual-table {
       table-layout: fixed;
       width: 100%;
-      min-width: 1120px;
+      min-width: 1156px;
     }
     .col-plat-annual {
       width: 118px;
@@ -608,6 +627,7 @@
           <table>
             <thead>
               <tr>
+                <th class="col-no">No</th>
                 <th class="col-plat">Unit &amp; Plat Nomor</th>
                 <th class="col-dir-daily">Direktorat / Bagian</th>
                 <th>Servis (3 Bln)</th>
@@ -654,6 +674,7 @@
           <table class="annual-table">
             <thead>
               <tr>
+                <th class="col-no-annual">No</th>
                 <th class="col-plat-annual">No. Polisi</th>
                 <th class="col-jenis-annual">Jenis</th>
                 <th class="col-dir-annual">Direktorat</th>
@@ -694,6 +715,7 @@
           <table>
             <thead>
               <tr>
+                <th class="col-no">No</th>
                 <th>Tanggal</th>
                 <th style="min-width:135px; white-space:nowrap;">No. Polisi</th>
                 <th>Direktorat</th>
@@ -1038,11 +1060,11 @@
 
       const tbody = document.getElementById("dailyTableBody");
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--muted);">Belum ada data kendaraan. Klik <strong>Login Admin</strong> lalu <strong>+ Tambah Unit</strong> untuk mengisi data.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--muted);">Belum ada data kendaraan. Klik <strong>Login Admin</strong> lalu <strong>+ Tambah Unit</strong> untuk mengisi data.</td></tr>';
         return;
       }
 
-      tbody.innerHTML = filtered.map(u => {
+      tbody.innerHTML = filtered.map((u, idx) => {
         const jBadge = u.jenis.toLowerCase() === "motor"
           ? '<span class="badge badge-motor">Motor</span>'
           : '<span class="badge badge-mobil">Mobil</span>';
@@ -1053,6 +1075,7 @@
 
         return `
           <tr>
+            <td class="col-no">${idx + 1}</td>
             <td class="col-plat">
               <div class="plat-row">
                 <span class="plat-badge">${escapeHtml(u.no_polisi)}</span>
@@ -1100,11 +1123,11 @@
       const tbody = document.getElementById("annualTableBody");
 
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="18" style="text-align:center; padding:24px; color:var(--muted);">Belum ada data matriks tahunan.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="19" style="text-align:center; padding:24px; color:var(--muted);">Belum ada data matriks tahunan.</td></tr>';
         return;
       }
 
-      tbody.innerHTML = rows.map(r => {
+      tbody.innerHTML = rows.map((r, idx) => {
         const monthCells = (r.months || []).map(m => {
           const text = (m.label && m.label !== "-") ? escapeHtml(m.label) : "—";
           return `<td class="m-cell"><span class="${annualBoxClass(m.status)}" title="${text}">${text}</span></td>`;
@@ -1112,6 +1135,7 @@
 
         return `
           <tr>
+            <td class="col-no-annual">${idx + 1}</td>
             <td class="col-plat-annual"><span class="plat-badge">${escapeHtml(r.no_polisi)}</span></td>
             <td class="col-jenis-annual">${escapeHtml(r.jenis)}</td>
             <td class="col-dir-annual">${escapeHtml(r.pengguna_unit || "-")}</td>
@@ -1134,12 +1158,13 @@
 
       const tbody = document.getElementById("logsTableBody");
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:24px; color:var(--muted);">Belum ada riwayat perawatan.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align:center; padding:24px; color:var(--muted);">Belum ada riwayat perawatan.</td></tr>';
         return;
       }
 
-      tbody.innerHTML = rows.map(l => `
+      tbody.innerHTML = rows.map((l, idx) => `
         <tr>
+          <td class="col-no">${idx + 1}</td>
           <td style="white-space:nowrap;">${escapeHtml(l.timestamp)}</td>
           <td style="white-space:nowrap;"><span class="plat-badge">${escapeHtml(l.no_polisi)}</span></td>
           <td>${escapeHtml(l.direktorat_pengguna || "-")}</td>
