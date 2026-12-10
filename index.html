@@ -135,27 +135,35 @@
     }
     .kpi-card.alert .kpi-val { color: #b91c1c; }
 
-    /* Navigation Tabs */
-    .tabs {
-      display: flex;
-      gap: 7px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+    /* Inline Navigation Tabs placed beside filter controls */
+    .inline-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: 4px;
+      flex-wrap: nowrap;
     }
     .tab-btn {
-      background: var(--card);
+      background: #f8fafc;
       color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      padding: 6.5px 10px;
+      border-radius: 7px;
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 11.5px;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .tab-btn:hover {
+      background: #eef2ff;
+      color: var(--navy);
+      border-color: #93c5fd;
     }
     .tab-btn.active {
       background: var(--navy);
       color: #fff;
       border-color: var(--navy);
-      box-shadow: 0 3px 8px rgba(11, 37, 69, 0.2);
+      box-shadow: 0 2px 6px rgba(11, 37, 69, 0.18);
     }
 
     /* Filter Bar */
@@ -200,7 +208,7 @@
     }
     .table-wrap {
       overflow: auto;
-      max-height: calc(100vh - 305px);
+      max-height: calc(100vh - 265px);
       min-height: 260px;
       position: relative;
       border-radius: 0 0 12px 12px;
@@ -610,13 +618,6 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
-    <div class="tabs">
-      <button id="tabBtnDaily" class="tab-btn active" onclick="switchTab('daily')">1. Monitoring Harian &amp; Status</button>
-      <button id="tabBtnAnnual" class="tab-btn" onclick="switchTab('annual')">2. Monitor Tahunan (Jan–Des)</button>
-      <button id="tabBtnLogs" class="tab-btn" onclick="switchTab('logs')">3. Riwayat Perawatan</button>
-    </div>
-
     <!-- TAB 1: MONITORING HARIAN (Gambar 2: Kolom Sopir/PIC dihapus, Direktorat diperkecil, Oli diperbesar) -->
     <section id="tabDaily">
       <div class="toolbar">
@@ -636,6 +637,11 @@
             <option value="REQUEST">Request Pegawai</option>
             <option value="SAFE">Aman</option>
           </select>
+          <div class="inline-tabs">
+            <button type="button" class="tab-btn" data-tab="daily" onclick="switchTab('daily')">1. Harian</button>
+            <button type="button" class="tab-btn" data-tab="annual" onclick="switchTab('annual')">2. Tahunan</button>
+            <button type="button" class="tab-btn" data-tab="logs" onclick="switchTab('logs')">3. Riwayat</button>
+          </div>
         </div>
         <div class="admin-only">
           <button class="btn-blue btn-sm" onclick="openUnitModal()">+ Tambah Unit</button>
@@ -679,6 +685,11 @@
             <option value="Mobil">Mobil</option>
             <option value="Motor">Motor</option>
           </select>
+          <div class="inline-tabs">
+            <button type="button" class="tab-btn" data-tab="daily" onclick="switchTab('daily')">1. Harian</button>
+            <button type="button" class="tab-btn" data-tab="annual" onclick="switchTab('annual')">2. Tahunan</button>
+            <button type="button" class="tab-btn" data-tab="logs" onclick="switchTab('logs')">3. Riwayat</button>
+          </div>
         </div>
       </div>
 
@@ -728,6 +739,11 @@
       <div class="toolbar">
         <div class="filters">
           <input type="text" id="logSearchInput" placeholder="Cari No. Polisi / Bengkel / Keterangan..." oninput="renderLogsTable()" />
+          <div class="inline-tabs">
+            <button type="button" class="tab-btn" data-tab="daily" onclick="switchTab('daily')">1. Harian</button>
+            <button type="button" class="tab-btn" data-tab="annual" onclick="switchTab('annual')">2. Tahunan</button>
+            <button type="button" class="tab-btn" data-tab="logs" onclick="switchTab('logs')">3. Riwayat</button>
+          </div>
         </div>
       </div>
       <div class="panel">
@@ -1037,9 +1053,9 @@
       document.getElementById("tabAnnual").style.display = tabName === "annual" ? "block" : "none";
       document.getElementById("tabLogs").style.display   = tabName === "logs"   ? "block" : "none";
 
-      document.getElementById("tabBtnDaily").classList.toggle("active", tabName === "daily");
-      document.getElementById("tabBtnAnnual").classList.toggle("active", tabName === "annual");
-      document.getElementById("tabBtnLogs").classList.toggle("active", tabName === "logs");
+      document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+      });
     }
 
     function statusBadgeClass(level) {
@@ -1265,7 +1281,8 @@
         if (!data.success) return showToast(data.message || "Gagal menyimpan unit.");
         closeModal("unitModal");
         showToast(data.message);
-        loadData();
+        switchTab("daily");
+    loadData();
       } catch (err) {
         showToast("Kesalahan saat menyimpan unit.");
       }
@@ -1319,7 +1336,8 @@
         if (!data.success) return showToast(data.message || "Gagal mencatat perawatan.");
         closeModal("maintModal");
         showToast(data.message);
-        loadData();
+        switchTab("daily");
+    loadData();
       } catch (err) {
         showToast("Kesalahan saat mencatat perawatan.");
       }
@@ -1333,6 +1351,7 @@
         .replace(/"/g, "&quot;");
     }
 
+    switchTab("daily");
     loadData();
   </script>
 </body>
