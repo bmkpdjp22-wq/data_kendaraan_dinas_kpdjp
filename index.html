@@ -997,7 +997,7 @@
           body: JSON.stringify({ action: "login", email, password })
         });
         const data = await res.json();
-        if (!data.success) return showToast("Password salah! Gunakan 1111.");
+        if (!data.success) return showToast("Password salah! ");
         setAdminSession({ email, password, nama: data.admin.nama });
         closeModal("loginModal");
         document.getElementById("loginPassword").value = "";
